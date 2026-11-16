@@ -174,6 +174,18 @@ public:
       Execute_code = 0x00030010,
       Get_dispmanx_res_mem_hdl = 0x00030014,
       Get_edid_block = 0x00030020,
+      /// Frame buffer: allocate it (alignment wanted -> bus address, size);
+      /// with one allocated already, the firmware returns that one.
+      Fb_allocate_buffer = 0x00040001,
+      /// Frame buffer: blank the screen (1) or show it again (0).
+      Fb_blank = 0x00040002,
+      /// Frame buffer: show the virtual screen from (x, y) on (panning).
+      Fb_set_virtual_offset = 0x00048009,
+      /// Frame buffer: answered at the next vertical blank.
+      Fb_set_vsync = 0x0004800e,
+      /// A display (its number, 0 the first) switched off (0) or on (1):
+      /// HDMI without a signal, the monitor goes to sleep.
+      Set_display_power = 0x00048019,
     };
     Type tag;                   ///< firmware property tag: tag
     l4_uint32_t size_out;       ///< firmware property tag: value size
@@ -235,6 +247,11 @@ public:
       case Type::Execute_code: return 7;
       case Type::Get_dispmanx_res_mem_hdl: return 2;
       case Type::Get_edid_block: return 34;
+      case Type::Fb_allocate_buffer: return 2;
+      case Type::Fb_blank: return 1;
+      case Type::Set_display_power: return 2;
+      case Type::Fb_set_virtual_offset: return 2;
+      case Type::Fb_set_vsync: return 1;
       default: return 0;
       }
   };
