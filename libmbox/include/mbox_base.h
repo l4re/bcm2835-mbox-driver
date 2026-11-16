@@ -183,8 +183,11 @@ public:
       Fb_set_virtual_offset = 0x00048009,
       /// Frame buffer: answered at the next vertical blank.
       Fb_set_vsync = 0x0004800e,
-      /// A display (its number, 0 the first) switched off (0) or on (1):
-      /// HDMI without a signal, the monitor goes to sleep.
+      /// How many displays there are.
+      Fb_get_num_displays = 0x00040013,
+      /// The ID of display number n (0 DSI LCD, 2 HDMI0, 7 HDMI1, ...).
+      Fb_get_display_id = 0x00040016,
+      /// A display (its ID, see Fb_get_display_id) switched off (0) or on (1)
       Set_display_power = 0x00048019,
     };
     Type tag;                   ///< firmware property tag: tag
@@ -249,6 +252,8 @@ public:
       case Type::Get_edid_block: return 34;
       case Type::Fb_allocate_buffer: return 2;
       case Type::Fb_blank: return 1;
+      case Type::Fb_get_num_displays: return 1;
+      case Type::Fb_get_display_id: return 1;
       case Type::Set_display_power: return 2;
       case Type::Fb_set_virtual_offset: return 2;
       case Type::Fb_set_vsync: return 1;
