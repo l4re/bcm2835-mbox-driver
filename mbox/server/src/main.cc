@@ -86,6 +86,9 @@ int main(int argc, char **argv)
     return arg_idx;
 
   lua_State *ls = luaL_newstate();
+  // mbox.lua and the config use the base library (setmetatable(), error()).
+  luaL_requiref(ls, "_G", luaopen_base, 1);
+  lua_pop(ls, 1);
   if (luaL_loadbuffer(ls, _binary_mbox_lua_start,
                       _binary_mbox_lua_end - _binary_mbox_lua_start,
                       "@mbox.lua"))
