@@ -15,10 +15,10 @@
 #include <l4/re/env>
 #include "util.h"
 
-#if defined(ARCH_x86) || defined(ARCH_amd64)
+#if defined(__i386__) || defined(__x86_64__)
 l4_uint32_t Util::scaler_tsc_to_us;
 l4_umword_t Util::cpu_freq_khz;
-#elif defined(ARCH_arm) || defined(ARCH_arm64)
+#elif defined(__arm__) || defined(__aarch64__)
 l4_uint32_t Util::generic_timer_freq;
 #endif
 bool Util::tsc_init_success;
@@ -45,7 +45,7 @@ Util::readable_size(l4_uint64_t size)
 void
 Util::tsc_init()
 {
-#if defined(ARCH_arm)
+#if defined(__arm__)
 
   // Read from virtual counter of ARM generic timer.
   l4_uint32_t v;
@@ -53,7 +53,7 @@ Util::tsc_init()
   generic_timer_freq = v;
   tsc_init_success = true;
 
-#elif defined(ARCH_arm64)
+#elif defined(__aarch64__)
 
   // Read from virtual counter of ARM generic timer.
   l4_uint64_t v;
@@ -61,7 +61,7 @@ Util::tsc_init()
   generic_timer_freq = v;
   tsc_init_success = true;
 
-#elif defined(ARCH_x86) || defined(ARCH_amd64)
+#elif defined(__i386__) || defined(__x86_64__)
 
   auto muldiv = [](l4_uint32_t a, l4_uint32_t mul, l4_uint32_t div)
     {
